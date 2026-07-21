@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT}
+  allowedOrigins: ${ALLOWED_ORIGINS}
+spring:
+  application:
+    name: "Hospital Management System Backend"
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_MODE}
+    database: postgresql
+    open-in-view: false
+    properties:
+      hibernate:
+        current_session_context_class: org.springframework.orm.hibernate5.SpringSessionContext
+        connection:
+          isolation: 2
+          autocommit: false
+        enable_lazy_load_no_trans: false
+        jdbc:
+          batch_size: 20
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+  transaction:
+    default-timeout: 60
+    rollback-on-commit-failure: true
+token:
+  signing:
+    key: ${TOKEN_SIGNING_KEY}
+admin:
+  config:
+    username: ${ADMIN_USERNAME}
+    email: ${ADMIN_EMAIL}
+    name: ${ADMIN_NAME}
+    password: ${ADMIN_PASSWORD}
+logging:
+  level:
+    org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+    web: debug
+storage:
+  file-storage:
+    location:
+      prefix: images/
+      signatures: signatures/
+      reportTemplateImages: report_templates/

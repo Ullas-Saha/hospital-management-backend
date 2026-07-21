@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS patients ADD COLUMN mobileBelongsToName VARCHAR;

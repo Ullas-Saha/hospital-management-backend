@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS bookings_record_tests ADD COLUMN hide BOOLEAN DEFAULT FALSE;

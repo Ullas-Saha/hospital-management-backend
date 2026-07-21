@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS doctor_approvals ADD COLUMN department INTEGER REFERENCES departments(id);

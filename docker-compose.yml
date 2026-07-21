@@ -1,0 +1,19 @@
+services:
+  main-service:
+    build: .
+    user: "1001:1001"
+    ports:
+      - "8080:8080"
+    env_file: "deploy.env"
+    links:
+      - "db:database"
+  db:
+    image: postgres:16-alpine
+    container_name: "dms-database"
+    env_file: "database.env"
+    ports:
+      - "5433:5432"
+    volumes:
+      - "/home/root/hoshino/hoshino-postgres-data:/var/lib/postgresql/data/pgdata"
+      - "./database_startup_scripts:/docker-entrypoint-initdb.d"
+      - "/root/dms/images/:/app/images/"

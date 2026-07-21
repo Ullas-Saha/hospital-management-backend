@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS report_parameter_entries ADD COLUMN topMostParent   INTEGER REFERENCES tests (id);

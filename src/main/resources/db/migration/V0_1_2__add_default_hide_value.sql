@@ -1,0 +1,1 @@
+UPDATE bookings_record_tests SET hide = FALSE WHERE hide IS NULL;

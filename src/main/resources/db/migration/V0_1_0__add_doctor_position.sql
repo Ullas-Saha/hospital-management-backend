@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS doctors ADD COLUMN position VARCHAR;
